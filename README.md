@@ -1,75 +1,217 @@
-# React + TypeScript + Vite
+# UI Components Library
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A reusable React UI component library built with TypeScript, Styled Components, and Storybook.
 
-Currently, two official plugins are available:
+This project provides reusable, customizable, and accessible UI components for React applications.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Reusable React components
+- TypeScript support
+- Styled Components for styling
+- Multiple component variants and sizes
+- Customizable design tokens
+- Interactive component documentation with Storybook
+- Component previews and controls
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React
+- TypeScript
+- Styled Components
+- Storybook
+- Lucide React (if applicable)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Getting Started
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Prerequisites
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Make sure you have the following installed:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js
+- npm
 
+### Installation
+
+Clone the repository:
+
+```bash
+git clone <your-repository-url>
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Navigate to the project directory:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd <your-project-directory>
 ```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+### Run the project
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Components
+
+### Button
+
+The Button component is a reusable button with different visual styles and sizes.
+
+#### Variants
+
+| Variant     | Description                                     |
+| ----------- | ----------------------------------------------- |
+| `primary`   | Main action button with a dark background       |
+| `secondary` | Secondary action button with a light background |
+| `outline`   | Button with an outlined appearance              |
+
+#### Sizes
+
+| Size | Description             |
+| ---- | ----------------------- |
+| `sm` | Small button            |
+| `md` | Medium button (default) |
+| `lg` | Large button            |
+
+#### Props
+
+| Prop       | Type                              | Default     | Description                                  |
+| ---------- | --------------------------------- | ----------- | -------------------------------------------- |
+| `label`    | `string`                          | Required    | Text displayed inside the button             |
+| `variant`  | `primary \| secondary \| outline` | `primary`   | Visual style of the button                   |
+| `size`     | `sm \| md \| lg`                  | `md`        | Size of the button                           |
+| `disabled` | `boolean`                         | `false`     | Disables the button                          |
+| `onClick`  | `function`                        | `undefined` | Callback executed when the button is clicked |
+
+The Button component also supports standard HTML button attributes such as `type`, `className`, and `aria-label`.
+
+#### Usage
+
+```tsx
+import Button from "./components/button/Button";
+
+export default function Example() {
+  return (
+    <Button
+      label="Save changes"
+      variant="primary"
+      size="md"
+      onClick={() => console.log("Button clicked")}
+    />
+  );
+}
+```
+
+### Alert
+
+The Alert component displays important messages and notifications to users.
+
+#### Types
+
+| Type      | Description                     |
+| --------- | ------------------------------- |
+| `info`    | Informational messages          |
+| `success` | Successful operations           |
+| `warning` | Messages that require attention |
+| `error`   | Error messages and failures     |
+
+#### Props
+
+| Prop       | Type                                  | Default  | Description                        |
+| ---------- | ------------------------------------- | -------- | ---------------------------------- |
+| `type`     | `info \| success \| warning \| error` | `info`   | Visual style of the alert          |
+| `message`  | `string`                              | Required | Message displayed inside the alert |
+| `disabled` | `boolean`                             | `false`  | Applies the disabled appearance    |
+
+#### Usage
+
+```tsx
+import Alert from "./components/alert/Alert";
+
+export default function Example() {
+  return (
+    <Alert
+      type="success"
+      message="Your account has been created successfully."
+    />
+  );
+}
+```
+
+## Storybook
+
+Storybook provides an interactive environment for viewing, testing, and documenting components in isolation.
+
+### Start Storybook
+
+```bash
+npm run storybook
+```
+
+Open the local Storybook URL displayed in your terminal.
+
+### Build Storybook
+
+```bash
+npm run build-storybook
+```
+
+Storybook documentation is generated automatically using the `autodocs` tag.
+
+Each component has its own stories, including different variants, sizes, and states.
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── button/
+│   │   ├── Button.tsx
+│   │   └── Button.styles.ts
+│   └── alert/
+│       ├── Alert.tsx
+│       └── Alert.styles.ts
+├── themes/
+│   └── theme-token.ts
+└── stories/
+```
+
+The project structure may vary depending on your configuration.
+
+## Design Tokens
+
+The library uses centralized design tokens for consistent styling across components.
+
+```tsx
+import { themeToken } from "./themes/theme-token";
+```
+
+Design tokens can be used to define colors, spacing, typography, and other design properties.
+
+## TypeScript
+
+All components are written in TypeScript and include type definitions for their props.
+
+This provides type safety, autocomplete, and improved developer experience when using the components.
+
+## Contributing
+
+Contributions are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Add or update component stories.
+5. Submit a pull request.
+
+## License
+
+This project is licensed under the MIT License.
