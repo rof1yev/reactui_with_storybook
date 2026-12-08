@@ -11,7 +11,7 @@ export default meta;
 type StoryAlert = StoryObj<typeof meta>;
 
 export const Info: StoryAlert = {
-  args: { type: "info", message: "You have 4 new message" },
+  args: { type: "info", message: "You have 4 new message", disabled: false },
 };
 
 export const Success: StoryAlert = {

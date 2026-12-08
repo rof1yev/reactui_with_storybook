@@ -1,4 +1,5 @@
 import styled, { css } from "styled-components";
+import { themeToken } from "../../themes/theme-token";
 
 interface ButtonProps {
   $variant?: "primary" | "secondary" | "outline";
@@ -19,29 +20,25 @@ const ButtonSizes = {
 
 const ButtonVariants = {
   primary: css`
-    background-color: #111;
-    color: white;
-
+    background-color: ${themeToken.colors.button.primaryBg};
+    color: ${themeToken.colors.button.primaryText};
     &:hover {
-      background-color: #111111bb;
+      background-color: ${themeToken.colors.button.primaryHover};
     }
   `,
   secondary: css`
-    background-color: #dddddd;
-    border: 1px solid transparent;
-    color: black;
-
+    background-color: ${themeToken.colors.button.secondaryBg};
+    color: ${themeToken.colors.button.secondaryText};
     &:hover {
-      background-color: #acacac;
+      background-color: ${themeToken.colors.button.secondaryHover};
     }
   `,
   outline: css`
-    background-color: #ffffff;
-    border: 1px solid #111;
-    color: black;
-
+    background-color: ${themeToken.colors.button.outlineBg};
+    border-color: ${themeToken.colors.button.outlineBorder};
+    color: ${themeToken.colors.button.outlineText};
     &:hover {
-      background-color: #ffffffda;
+      background-color: ${themeToken.colors.button.outlineHover};
     }
   `,
 };
@@ -50,9 +47,20 @@ export const StyledButton = styled.button<ButtonProps>`
   padding: 10px 20px;
   font-size: 16px;
   border-radius: 4px;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
   transition: background-color 0.3s ease;
+
+  &:disabled {
+    background-color: ${themeToken.colors.button.disabledBg};
+    border-color: ${themeToken.colors.button.disabledBorder};
+    color: ${themeToken.colors.button.disabledText};
+    cursor: not-allowed;
+    
+    &:hover {
+      background-color: ${themeToken.colors.button.disabledBg};
+    }
+  }
 
   ${(props) => ButtonVariants[props.$variant || "primary"]}
   ${(props) => ButtonSizes[props.$size || "md"]}
