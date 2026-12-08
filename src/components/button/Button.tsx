@@ -3,17 +3,18 @@ import { StyledButton } from "./Button.styles";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label: string;
-  variant: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "outline";
+  size?: "sm" | "md" | "lg";
 }
 
 export default function Button({
   label,
   variant = "primary",
-  onClick,
+  size = "md",
   ...props
 }: ButtonProps) {
   return (
-    <StyledButton $variant={variant} onClick={onClick} {...props}>
+    <StyledButton $variant={variant} $size={size} {...props}>
       {label}
     </StyledButton>
   );

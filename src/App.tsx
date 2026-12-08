@@ -5,7 +5,7 @@ function App() {
   return (
     <>
       <section className="flex">
-        <Button variant="primary" label="Click me" />
+        <Button label="Click me" size="sm" />
         <Button variant="secondary" label="Click me" />
       </section>
       <section style={{ maxWidth: "400px" }}>

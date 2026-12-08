@@ -1,51 +1,57 @@
-import preview from '../../.storybook/preview';
+import type { Meta, StoryObj } from "@storybook/react";
+import { fn } from "storybook/test";
+import Button from "../components/button/Button";
 
-import { fn } from 'storybook/test';
-
-import { Button } from './Button';
-
-// More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
-const meta = preview.meta({
-  title: 'Example/Button',
+const meta = {
+  title: "Components/Button",
   component: Button,
-  parameters: {
-    // Optional parameter to center the component in the Canvas. More info: https://storybook.js.org/docs/configure/story-layout
-    layout: 'centered',
-  },
-  // This component will have an automatically generated Autodocs entry: https://storybook.js.org/docs/writing-docs/autodocs
-  tags: ['autodocs'],
-  // More on argTypes: https://storybook.js.org/docs/api/arg-types
-  argTypes: {
-    backgroundColor: { control: 'color' },
-  },
-  // Use `fn` to spy on the onClick arg, which will appear in the actions panel once invoked: https://storybook.js.org/docs/essentials/actions#story-args
-  args: { onClick: fn() },
-});
+} satisfies Meta<typeof Button>;
 
-// More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
-export const Primary = meta.story({
-  args: {
-    primary: true,
-    label: 'Button',
-  },
-});
+export default meta;
 
-export const Secondary = meta.story({
-  args: {
-    label: 'Button',
-  },
-});
+type StoryButton = StoryObj<typeof meta>;
 
-export const Large = meta.story({
+export const Primary: StoryButton = {
   args: {
-    size: 'large',
-    label: 'Button',
+    label: "Click me",
+    variant: "primary",
+    size: "md",
+    onClick: fn(() => console.log("primary button")),
   },
-});
+};
 
-export const Small = meta.story({
+export const Secondary: StoryButton = {
   args: {
-    size: 'small',
-    label: 'Button',
+    label: "Click me",
+    variant: "secondary",
+    size: "md",
+    onClick: fn(() => console.log("secondary button")),
   },
-});
+};
+
+export const Outline: StoryButton = {
+  args: {
+    label: "Click me",
+    variant: "outline",
+    size: "md",
+    onClick: fn(() => console.log("outline button")),
+  },
+};
+
+export const Large: StoryButton = {
+  args: {
+    label: "Click me",
+    variant: "primary",
+    size: "lg",
+    onClick: fn(() => console.log("Large button")),
+  },
+};
+
+export const Small: StoryButton = {
+  args: {
+    label: "Click me",
+    variant: "primary",
+    size: "sm",
+    onClick: fn(() => console.log("Small button")),
+  },
+};
